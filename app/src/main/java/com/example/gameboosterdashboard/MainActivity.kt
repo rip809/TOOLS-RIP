@@ -126,7 +126,7 @@ fun BoosterDashboardScreen() {
         }
                 Button(onClick = {
             launchNote = if (launchFreeFire(context)) null else "Free Fire teu kapanggih di HP ieu"
-        }, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = AccentPurple)) {
+        }, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = AccentPurple)) {height(56.dp)) {
             Text("Launch Free Fire", fontSize = 17.sp, fontWeight = FontWeight.Bold)
         }
         launchNote?.let { Text(it, color = Color(0xFFFF8A80), fontSize = 14.sp) }
