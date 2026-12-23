@@ -90,3 +90,65 @@ private fun readDeviceSnapshot(context: Context): DeviceSnapshot {
 
 private fun launchFreeFire(context: Context): Boolean {
     for (pkg in listOf("com.dts.freefiremax",
+"com.dts.freefireth")) {
+        val intent = context.packageManager.getLaunchIntentForPackage(pkg)
+        if (intent != null) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+            return true
+        }
+    }
+    return false
+}
+
+@Composable
+fun BoosterDashboardScreen() {
+    val context = LocalContext.current
+    var runKey by remember { mutableIntStateOf(0) }
+    val snapshot = remember(runKey) { readDeviceSnapshot(context) }
+    var visibleLines by remember(runKey) { mutableIntStateOf(0) }
+    var launchNote by remember { mutableStateOf<String?>(null) }
+    val totalLines = snapshot.sections.sumOf { it.lines.size }
+    LaunchedEffect(runKey) {
+        for (i in 1..totalLines) { delay(220); visibleLines = i }
+    }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(if (visibleLines >= totalLines) "Done" else "Scanning", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+            Text("Scan ulang", color = AccentPurple, fontSize = 14.sp, modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { runKey++ }.padding(horizontal = 8.dp, vertical = 4.dp))
+        }
+        LinearProgressIndicator(progress = { if (totalLines == 0) 1f else visibleLines.toFloat() / totalLines }, modifier = Modifier.fillMaxWidth().height(3.dp), color = AccentPurple, trackColor = CardDark)
+        var consumed = 0
+        snapshot.sections.forEach { section ->
+            val count = (visibleLines - consumed).coerceIn(0, section.lines.size)
+            consumed += section.lines.size
+            StatusLogCard(section.title, section.status, section.lines.take(count))
+        }
+                Button(onClick = {
+            launchNote = if (launchFreeFire(context)) null else "Free Fire teu kapanggih di HP ieu"
+        }, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = AccentPurple)) {
+            Text("Launch Free Fire", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        }
+        launchNote?.let { Text(it, color = Color(0xFFFF8A80), fontSize = 14.sp) }
+        Text("Catatan: aplikasi ieu ngan maca info HP jeung muka game. Teu ngarobah FPS, ping, atawa setting game.", color = Color.Gray, fontSize = 12.sp)
+    }
+}
+
+@Composable
+fun StatusLogCard(title: String, status: String, lines: List<String>) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(CardDark).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text(title, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(status, color = AccentGreen, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clip(RoundedCornerShape(999.dp)).background(Color(0xFF123524)).padding(horizontal = 10.dp, vertical = 4.dp))
+        }
+        lines.forEach { LogLine(it) }
+    }
+}
+
+@Composable
+fun LogLine(text: String) {
+    Row(verticalAlignment = Alignment.Top) {
+        Text("✓ ", color = AccentGreen, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(text, color = Color(0xFFD6D6E0), fontSize = 14.sp)
+    }
+}
