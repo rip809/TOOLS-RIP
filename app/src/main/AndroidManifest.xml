@@ -5,7 +5,8 @@
         <package android:name="com.dts.freefiremax" />
     </queries>
     <application
-        android:label="Tools Rip"
+        android:icon="@drawable/icon"
+        android:label="Tools Rip"`
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
             android:name=".MainActivity"
