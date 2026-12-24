@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <queries>
-        <package android:name="com.dts.freefireth" />
-        <package android:name="com.dts.freefiremax" />
-    </queries>
     <application
+        android:allowBackup="true"
         android:icon="@drawable/icon"
-        android:label="Tools Rip"`
+        android:label="Tools Rip"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
             android:name=".MainActivity"
