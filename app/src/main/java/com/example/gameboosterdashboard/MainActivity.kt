@@ -152,3 +152,9 @@ fun LogLine(text: String) {
         Text(text, color = Color(0xFFD6D6E0), fontSize = 14.sp)
     }
 }
+import kotlinx.coroutines.delay
+import androidx.compose.material3.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.*
+
+class MainActivity : ComponentActivity() {
